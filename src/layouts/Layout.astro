@@ -1,0 +1,178 @@
+---
+const { title = "UndefinedCobalt" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+
+    <style is:global>
+       .topnav{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:14px;
+  color:var(--muted);
+}
+
+.topnav a{
+  text-decoration:none;
+  color:var(--muted);
+  margin:0 6px;
+}
+
+.topnav a:hover{
+  color:var(--text);
+}
+
+       .wrap{
+  max-width:760px;
+  margin:0 auto;
+  text-align:center;
+}
+
+
+      :root{
+        --bg:#f3f5f7;
+        --text:#1f2937;
+        --muted:#6b7280;
+        --accent:#5f7d95;
+      }
+
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1419;
+          --text:#e6edf3;
+          --muted:#9aa4ad;
+          --accent:#7fa2bc;
+        }
+      }
+
+      *{ box-sizing:border-box; }
+
+      body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  padding:100px 18px 60px;
+}
+
+      h1{
+        margin:0 0 10px;
+        font-size:48px;
+        letter-spacing:.4px;
+      }
+
+      p{ margin:10px 0; }
+
+      .subtitle{ color:var(--muted); margin-top:8px; }
+      .description{ color:var(--muted); margin-top:6px; margin-bottom:22px; }
+
+      a{ color:inherit; }
+      a:visited{ color:inherit; }
+
+@media (prefers-reduced-motion: no-preference){
+  a.btn{
+    position: relative;
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+
+  a.btn::after{
+    content:"";
+    position:absolute;
+    inset:-10px;
+    border-radius:999px;
+    background: radial-gradient(closest-side, rgba(95,125,149,.22), transparent 70%);
+    opacity:.35;
+    filter: blur(6px);
+    z-index:-1;
+    animation: glow 3.6s ease-in-out infinite;
+  }
+
+  @keyframes breathe{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-1px); }
+  }
+
+  @keyframes glow{
+    0%,100%{ opacity:.22; transform: scale(1); }
+    50%{ opacity:.38; transform: scale(1.02); }
+  }
+
+  a.btn:hover{
+    transform: translateY(-2px);
+  }
+
+  a.btn:hover::after{
+    opacity:.55;
+    transform: scale(1.03);
+  }
+}
+
+      a.btn, a.btn:visited{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background: var(--accent);
+  color: #fff !important;
+  text-decoration: none !important;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  border: 1px solid rgba(255,255,255,.0);
+  box-shadow: 0 10px 26px rgba(31,41,55,.10);
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+a.btn:hover{
+  opacity:.9;
+  transform: translateY(-1px);
+}
+
+
+      a.btn:hover{ opacity:.9; transform: translateY(-1px); }
+
+      .nav{
+        margin-top:22px;
+        color:var(--muted);
+        font-size:14px;
+      }
+
+      .nav a{
+        text-decoration:none;
+        border-bottom:1px solid transparent;
+        padding-bottom:2px;
+      }
+
+      .nav a:hover{ border-bottom-color:var(--muted); }
+
+      .dot{ margin:0 8px; color:var(--muted); }
+    </style>
+  </head>
+
+  <body>
+<header class="topnav">
+  <a href="/">Home</a>
+  <span>·</span>
+  <a href="https://blog.cybercobalt.xyz">Blog</a>
+  <span>·</span>
+  <a href="/about">About</a>
+  <span>·</span>
+  <a href="/projects">Projects</a>
+  <span>·</span>
+  <a href="/links">Links</a>
+</header>
+
+<main class="wrap">
+  <slot />
+</main>
+
+  </body>
+</html>
