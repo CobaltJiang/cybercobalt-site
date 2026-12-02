@@ -1,24 +1,82 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import monthlyNote from "../data/近况.txt?raw";
+
+// 第一行是显示月份，其余各行是本人写的近况。
+const [month, ...lines] = monthlyNote.trim().split(/\r?\n/);
+const note = lines.join("\n").trim();
 ---
 
-<Layout title="About | UndefinedCobalt">
-  <h1>About</h1>
+<Layout title="关于我 | UndefinedCobalt">
+  <article class="about">
+    <h1>你好，我是 Cobalt。</h1>
+    <p>NNU物理学本科就读。Into the Unknown。</p>
 
-  <div class="subtitle">思考与结构 · 生活与观察</div>
+    {note && (
+      <section class="monthly" aria-labelledby="monthly-title">
+        <header class="monthly-heading">
+          <h2 id="monthly-title">近况</h2>
+          <span>{month} · 每月更新</span>
+        </header>
+        <p class="note">{note}<span class="cursor" aria-hidden="true"></span></p>
+      </section>
+    )}
 
-  <div class="description" style="max-width: 680px; line-height: 1.9;">
-    <p>我习惯先观察，再行动。生活本身并不混乱，只是需要一种结构去理解。</p>
-    <p>我记录那些正在发生的思考，也记录日常里微小的变化。</p>
-    <p>我对系统感兴趣——无论是工具、习惯，还是情绪与节奏。它们都在被拆解、测试、重新排列。</p>
-    <p>构建对我来说不是炫耀成果，而是确认世界可以被理解。</p>
-  </div>
-
-  <div class="nav">
-    <a href="/">Home</a>
-    <span class="dot">·</span>
-    <a href="/projects">Projects</a>
-    <span class="dot">·</span>
-    <a href="/links">Links</a>
-  </div>
+    <a class="blog-link" href="https://blog.cybercobalt.xyz">去博客逛逛 <span aria-hidden="true">→</span></a>
+  </article>
 </Layout>
+
+<style>
+  .about {
+    max-width: 34em;
+    margin-inline: auto;
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    text-align: center;
+    font-size: clamp(1.85rem, 6vw, 2.75rem);
+    line-height: 1.25;
+    margin-bottom: 1.25em;
+  }
+  .about > p { margin: 1.15em 0; }
+  .monthly {
+    margin: 1.65em 0;
+    padding: .15em 0 .15em 1em;
+    border-inline-start: 2px solid var(--accent);
+  }
+  .monthly-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15em .8em;
+  }
+  h2 { margin: 0; font-size: 1rem; }
+  .monthly-heading span { font-size: .84rem; color: var(--muted); }
+  .note { margin: .25em 0 0; white-space: pre-line; }
+  .cursor {
+    display: inline-block;
+    width: .12em;
+    height: 1em;
+    margin-inline-start: .18em;
+    vertical-align: -.12em;
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor { animation: blink 1.4s step-end infinite; }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .blog-link { text-underline-offset: .3em; }
+  @media (max-width: 38rem) {
+    :global(.topnav) {
+      width: 100%;
+      text-align: center;
+      background: var(--bg);
+      top: 0;
+      padding: .85em .25em;
+    }
+    .about { padding-inline: 2px; }
+  }
+</style>
